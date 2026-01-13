@@ -1,0 +1,813 @@
+{
+  "champion": {
+    "name": "Yunara",
+    "title": "The Unbroken Faith",
+    "baseStats": {
+      "hp": {
+        "base": 590,
+        "perLevel": 110,
+        "at18": 2460
+      },
+      "mana": {
+        "base": 275,
+        "perLevel": 45,
+        "at18": 1040
+      },
+      "ad": {
+        "base": 55,
+        "perLevel": 2.5,
+        "at18": 97.5
+      },
+      "armor": {
+        "base": 25,
+        "perLevel": 4.4,
+        "at18": 99.8
+      },
+      "mr": {
+        "base": 30,
+        "perLevel": 1.3,
+        "at18": 52.1
+      },
+      "attackSpeed": {
+        "base": 0.65,
+        "bonusPerLevel": 2,
+        "at18Bonus": 0.34
+      },
+      "attackRange": 575,
+      "moveSpeed": 325,
+      "critDamage": 2
+    },
+    "abilities": {
+      "passive": {
+        "name": "Vow of the First Lands",
+        "effect": "Critical strikes deal bonus magic damage",
+        "bonusMagicDamage": "10% + (10% per 100 AP)",
+        "type": "Proc damage (magic)"
+      },
+      "Q": {
+        "name": "Cultivation of Spirit",
+        "passive": {
+          "onHitDamage": [
+            5,
+            10,
+            15,
+            20,
+            25
+          ],
+          "apRatio": 0.2,
+          "stacksPerAttack": 1,
+          "stacksVsChampions": 2,
+          "maxStacks": 8,
+          "stackDuration": 6
+        },
+        "active": {
+          "duration": 5,
+          "bonusAS": [
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6
+          ],
+          "additionalOnHit": [
+            5,
+            10,
+            15,
+            20,
+            25
+          ],
+          "additionalOnHitAP": 0.2,
+          "spreadDamage": "30% AD physical",
+          "spreadOnHitEffectiveness": 0.3,
+          "spreadCanCrit": true,
+          "spreadCritDamage": "200% (+ 30% with IE)",
+          "spreadMinionDamage": 2.5
+        },
+        "notes": "Resets attack timer. Runaans bolts each trigger spread."
+      },
+      "W": {
+        "name": "Arc of Judgment",
+        "cost": 60,
+        "cooldown": 10,
+        "castTime": {
+          "min": 0.225,
+          "max": 0.45,
+          "scalingWith": "bonus AS"
+        },
+        "range": 1150,
+        "damage": [
+          55,
+          95,
+          135,
+          175,
+          215
+        ],
+        "bonusADRatio": 0.85,
+        "apRatio": 0.5,
+        "slow": "99% decaying over 1.5s",
+        "lingerDamage": "60% of impact per 0.25s",
+        "upgraded": {
+          "name": "Arc of Ruin",
+          "baseDamage": [
+            160,
+            320,
+            480
+          ],
+          "bonusADRatio": 1.2,
+          "apRatio": 0.75,
+          "noCost": true,
+          "cdReducedBy80Percent": true
+        }
+      },
+      "E": {
+        "name": "Kanmei's Steps",
+        "cost": 40,
+        "cooldown": 9,
+        "bonusMoveSpeed": [
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "bonusMoveSpeedVsChampions": [
+          0.45,
+          0.525,
+          0.6,
+          0.675,
+          0.75
+        ],
+        "duration": 1.5,
+        "upgraded": {
+          "name": "Untouchable Shadow",
+          "dashRange": {
+            "min": 225,
+            "max": 450
+          },
+          "dashSpeed": [
+            1350,
+            1500,
+            1650
+          ],
+          "noCost": true,
+          "resetsAttackTimer": true
+        }
+      },
+      "R": {
+        "name": "Transcend One's Self",
+        "cost": 100,
+        "cooldown": [
+          100,
+          90,
+          80
+        ],
+        "duration": 15,
+        "effects": [
+          "Q active automatically enabled (no stack cost)",
+          "W upgraded to Arc of Ruin",
+          "E upgraded to Untouchable Shadow (dash)",
+          "W cooldown reduced by 80% on enter AND exit",
+          "E cooldown reset on enter AND exit"
+        ]
+      }
+    },
+    "keyScalings": {
+      "critSynergy": "Passive adds magic damage to crits, Q spread can crit",
+      "attackSpeedSynergy": "Faster Q stacking, W cast time reduction",
+      "apSynergy": "Passive ratio, Q on-hit, W damage",
+      "bonusADSynergy": "W/Arc of Ruin has 85%/120% bonus AD ratio"
+    },
+    "buildAnalysis": {
+      "optimalBuild": {
+        "name": "Shadowflame Hybrid",
+        "items": ["Yun Tal Wildarrows", "Fiendhunter Bolts", "Infinity Edge", "Nashor's Tooth", "Shadowflame", "Rabadon's Deathcap"],
+        "boots": "Berserker's Greaves",
+        "dps": 2160,
+        "executeDps": 2602,
+        "burst": 5346
+      },
+      "keyInsights": [
+        "Passive is MULTIPLICATIVE: (AD * CritMult) * (0.10 + AP/1000)",
+        "At 416 AP, passive deals 52% of crit damage as bonus magic",
+        "Shadowflame + IE interaction: magic crits get ~38% bonus (not just 20%)",
+        "Hybrid overtakes pure crit at 4 items (when Nashor completes)",
+        "Fiendhunter Bolts is mandatory (30 Ult Haste + Opening Barrage)"
+      ],
+      "buildPaths": {
+        "default": "Yun Tal → Fiendhunter → IE → Nashor → Shadowflame/Rabadon",
+        "vsTanks": "Yun Tal → Fiendhunter → IE → Terminus → Wit's End → BotRK",
+        "snowball": "Yun Tal → Fiendhunter → IE → Collector → Axiom Arc",
+        "sustained": "Yun Tal → Fiendhunter → IE → Nashor → Rabadon → LDR"
+      }
+    }
+  },
+  "items": {
+    "2512": {
+      "name": "Fiendhunter Bolts",
+      "gold": 2650,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "PercentAttackSpeedMod": 0.4,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "40% Attack Speed 25% Critical Strike Chance 4% Move Speed Night Vigil Gain 30 Ultimate Ability Haste. Opening Barrage After casting your Ultimate, your next 3 basic attacks gain 50% Attack Speed and Critically Strike for 75% of your normal Critical Strike damage for 8 seconds. If an attack would already Critically Strike, instead it deals 10% bonus true damage .",
+      "from": [
+        "3086",
+        "3144"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "NonbootsMovement",
+        "AbilityHaste"
+      ]
+    },
+    "3006": {
+      "name": "Berserker's Greaves",
+      "gold": 1100,
+      "stats": {
+        "FlatMovementSpeedMod": 45,
+        "PercentAttackSpeedMod": 0.25
+      },
+      "description": "25% Attack Speed 45 Move Speed",
+      "from": [
+        "1001",
+        "1042",
+        "1042"
+      ],
+      "tags": [
+        "AttackSpeed",
+        "Boots"
+      ]
+    },
+    "3020": {
+      "name": "Sorcerer's Shoes",
+      "gold": 1100,
+      "stats": {
+        "FlatMovementSpeedMod": 45
+      },
+      "description": "12 Magic Penetration 45 Move Speed",
+      "from": [
+        "1001"
+      ],
+      "tags": [
+        "Boots",
+        "MagicPenetration"
+      ]
+    },
+    "3031": {
+      "name": "Infinity Edge",
+      "gold": 3500,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "FlatPhysicalDamageMod": 75
+      },
+      "description": "75 Attack Damage 25% Critical Strike Chance 30% Critical Strike Damage",
+      "from": [
+        "1038",
+        "1037",
+        "1018"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "Damage"
+      ]
+    },
+    "3032": {
+      "name": "Yun Tal Wildarrows",
+      "gold": 3100,
+      "stats": {
+        "FlatPhysicalDamageMod": 50,
+        "PercentAttackSpeedMod": 0.4
+      },
+      "description": "50 Attack Damage 40% Attack Speed 0% Critical Strike Chance Practice Makes Lethal On-Attack, gain Critical Strike Chance permanently up to 25%. Flurry On-Attacking an enemy champion, gain 30% Attack Speed for 6 seconds (30 second cooldown). Attacks reduce this cooldown by 1 second, increased to 2 seconds for Critical Strikes.",
+      "from": [
+        "1038",
+        "3144",
+        "1036"
+      ],
+      "tags": [
+        "Damage",
+        "CriticalStrike",
+        "AttackSpeed"
+      ]
+    },
+    "3033": {
+      "name": "Mortal Reminder",
+      "gold": 3000,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "FlatPhysicalDamageMod": 35
+      },
+      "description": "35 Attack Damage 30% Armor Penetration 25% Critical Strike Chance Grievous Wounds Dealing physical damage applies 40% Wounds to enemy champions for 3 seconds.",
+      "from": [
+        "3123",
+        "3035",
+        "1018"
+      ],
+      "tags": [
+        "Damage",
+        "CriticalStrike",
+        "ArmorPenetration"
+      ]
+    },
+    "3036": {
+      "name": "Lord Dominik's Regards",
+      "gold": 3300,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "FlatPhysicalDamageMod": 35
+      },
+      "description": "35 Attack Damage 35% Armor Penetration 25% Critical Strike Chance Giant Slayer Deal up to 15% bonus damage against champions based on their bonus Health. Maximum damage bonus reached at 1500 bonus Health.",
+      "from": [
+        "3035",
+        "6670"
+      ],
+      "tags": [
+        "Damage",
+        "CriticalStrike",
+        "ArmorPenetration"
+      ]
+    },
+    "3039": {
+      "name": "Atma's Reckoning",
+      "gold": 2900,
+      "stats": {
+        "FlatHPPoolMod": 700,
+        "FlatCritChanceMod": 0.2
+      },
+      "description": "700 Health 20% Critical Strike Chance Big Hands Gain 0-30% Critical Strike Chance, scaling with your bonus Health .",
+      "from": [
+        "1011",
+        "1018",
+        "1011"
+      ],
+      "tags": [
+        "Health",
+        "CriticalStrike"
+      ]
+    },
+    "3046": {
+      "name": "Phantom Dancer",
+      "gold": 2650,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "PercentAttackSpeedMod": 0.65,
+        "PercentMovementSpeedMod": 0.1
+      },
+      "description": "65% Attack Speed 25% Critical Strike Chance 10% Move Speed Spectral Waltz Become Ghosted .",
+      "from": [
+        "1042",
+        "3086",
+        "1042"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "NonbootsMovement"
+      ]
+    },
+    "3072": {
+      "name": "Bloodthirster",
+      "gold": 3400,
+      "stats": {
+        "FlatPhysicalDamageMod": 80,
+        "PercentLifeStealMod": 0.15
+      },
+      "description": "80 Attack Damage 15% Life Steal Ichorshield Convert excess healing from your Lifesteal to a Shield .",
+      "from": [
+        "1038",
+        "1037",
+        "1053"
+      ],
+      "tags": [
+        "Damage",
+        "LifeSteal"
+      ]
+    },
+    "3073": {
+      "name": "Experimental Hexplate",
+      "gold": 3000,
+      "stats": {
+        "FlatHPPoolMod": 450,
+        "FlatPhysicalDamageMod": 40,
+        "PercentAttackSpeedMod": 0.2
+      },
+      "description": "40 Attack Damage 20% Attack Speed 450 Health Hexcharged Gain 30 Ultimate Ability Haste. Overdrive After casting your Ultimate, gain 50% Attack Speed and 20% Move Speed for 8 seconds.",
+      "from": [
+        "2021",
+        "3044",
+        "1042"
+      ],
+      "tags": [
+        "Health",
+        "Damage",
+        "AttackSpeed",
+        "CooldownReduction",
+        "NonbootsMovement",
+        "AbilityHaste"
+      ]
+    },
+    "3085": {
+      "name": "Runaan's Hurricane",
+      "gold": 2650,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "PercentAttackSpeedMod": 0.4,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "40% Attack Speed 25% Critical Strike Chance 4% Move Speed Wind's Fury Attacks fire bolts at 2 additional enemies near the target. Each bolt deals physical damage and applies On-Hit effects.",
+      "from": [
+        "3086",
+        "3144"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "OnHit",
+        "NonbootsMovement"
+      ]
+    },
+    "3086": {
+      "name": "Zeal",
+      "gold": 1200,
+      "stats": {
+        "FlatCritChanceMod": 0.15,
+        "PercentAttackSpeedMod": 0.15,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "15% Attack Speed 15% Critical Strike Chance 4% Move Speed",
+      "from": [
+        "1018",
+        "1042"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "NonbootsMovement"
+      ]
+    },
+    "3087": {
+      "name": "Statikk Shiv",
+      "gold": 2700,
+      "stats": {
+        "FlatPhysicalDamageMod": 45,
+        "PercentAttackSpeedMod": 0.3,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "45 Attack Damage 30% Attack Speed 4% Move Speed Electrospark Attacks trigger chain lightning On-Hit , dealing magic damage with a cooldown. Electroshock Takedowns within 3 seconds of damaging the target reset Electrospark's cooldown.",
+      "from": [
+        "3144",
+        "6690",
+        "1037"
+      ],
+      "tags": [
+        "Damage",
+        "AttackSpeed",
+        "OnHit",
+        "NonbootsMovement"
+      ]
+    },
+    "3089": {
+      "name": "Rabadon's Deathcap",
+      "gold": 3500,
+      "stats": {
+        "FlatMagicDamageMod": 130
+      },
+      "description": "130 Ability Power Magical Opus Increases your total Ability Power by 30% .",
+      "from": [
+        "1058",
+        "1058"
+      ],
+      "tags": [
+        "SpellDamage"
+      ]
+    },
+    "3091": {
+      "name": "Wit's End",
+      "gold": 2800,
+      "stats": {
+        "FlatSpellBlockMod": 45,
+        "PercentAttackSpeedMod": 0.5
+      },
+      "description": "50% Attack Speed 45 Magic Resist 20% Tenacity Fray Attacks deal bonus magic damage On-Hit .",
+      "from": [
+        "1043",
+        "1057",
+        "1043"
+      ],
+      "tags": [
+        "SpellBlock",
+        "AttackSpeed",
+        "OnHit",
+        "Tenacity"
+      ]
+    },
+    "3094": {
+      "name": "Rapid Firecannon",
+      "gold": 2650,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "PercentAttackSpeedMod": 0.35,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "35% Attack Speed 25% Critical Strike Chance 4% Move Speed Sharpshooter Your Energized Attack deals 40 bonus magic damage and gains 35% bonus Attack Range.",
+      "from": [
+        "3086",
+        "3144"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "NonbootsMovement"
+      ]
+    },
+    "3100": {
+      "name": "Lich Bane",
+      "gold": 2900,
+      "stats": {
+        "FlatMagicDamageMod": 100,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "100 Ability Power 4% Move Speed 10 Ability Haste Spellblade After using an Ability, your next Attack deals bonus magic damage On-Hit .",
+      "from": [
+        "3057",
+        "3113",
+        "1026"
+      ],
+      "tags": [
+        "SpellDamage",
+        "OnHit",
+        "NonbootsMovement",
+        "AbilityHaste"
+      ]
+    },
+    "3115": {
+      "name": "Nashor's Tooth",
+      "gold": 2900,
+      "stats": {
+        "FlatMagicDamageMod": 80,
+        "PercentAttackSpeedMod": 0.5
+      },
+      "description": "80 Ability Power 50% Attack Speed 15 Ability Haste Icathian Bite Attacks deal bonus magic damage On-Hit .",
+      "from": [
+        "1043",
+        "1026",
+        "3108"
+      ],
+      "tags": [
+        "AttackSpeed",
+        "SpellDamage",
+        "OnHit",
+        "AbilityHaste"
+      ]
+    },
+    "3124": {
+      "name": "Guinsoo's Rageblade",
+      "gold": 3000,
+      "stats": {
+        "FlatMagicDamageMod": 30,
+        "FlatPhysicalDamageMod": 30,
+        "PercentAttackSpeedMod": 0.25
+      },
+      "description": "30 Attack Damage 30 Ability Power 25% Attack Speed Wrath Attacks deal 30 bonus magic damage On-Hit . Seething Strike Attacks grant 8% Attack Speed for 3 seconds. (stacks 4 times). While fully stacked, every third Attack applies On-Hit effects twice.",
+      "from": [
+        "1052",
+        "1043",
+        "1037"
+      ],
+      "tags": [
+        "Damage",
+        "AttackSpeed",
+        "SpellDamage",
+        "OnHit"
+      ]
+    },
+    "3153": {
+      "name": "Blade of The Ruined King",
+      "gold": 3200,
+      "stats": {
+        "FlatPhysicalDamageMod": 40,
+        "PercentAttackSpeedMod": 0.25,
+        "PercentLifeStealMod": 0.1
+      },
+      "description": "40 Attack Damage 25% Attack Speed 10% Life Steal Mist's Edge Attacks deal a percentage of enemy's current Health as bonus physical damage On-Hit . Clawing Shadows Attacking a champion 3 times Slows them by 30% for 1 second.",
+      "from": [
+        "1053",
+        "1043",
+        "1037"
+      ],
+      "tags": [
+        "Damage",
+        "AttackSpeed",
+        "LifeSteal",
+        "Slow",
+        "OnHit"
+      ]
+    },
+    "3158": {
+      "name": "Ionian Boots of Lucidity",
+      "gold": 900,
+      "stats": {
+        "FlatMovementSpeedMod": 45
+      },
+      "description": "10 Ability Haste 45 Move Speed Ionian Insight Gain 10 Summoner Spell Haste.",
+      "from": [
+        "1001",
+        "2022"
+      ],
+      "tags": [
+        "Boots",
+        "CooldownReduction"
+      ]
+    },
+    "3302": {
+      "name": "Terminus",
+      "gold": 3000,
+      "stats": {
+        "FlatPhysicalDamageMod": 30,
+        "PercentAttackSpeedMod": 0.35
+      },
+      "description": "30 Attack Damage 35% Attack Speed Shadow Attacks deal 30 bonus magic damage On-Hit . Juxtaposition Alternate between Light and Dark Attacks against champions: Light Attacks grant Armor and Magic Resist for 5s. Dark Attacks grant 10% Armor Penetration and Magic Penetration for 5s.",
+      "from": [
+        "3051",
+        "1043"
+      ],
+      "tags": [
+        "Damage",
+        "AttackSpeed",
+        "OnHit",
+        "MagicPenetration",
+        "ArmorPenetration"
+      ]
+    },
+    "3430": {
+      "name": "Rite Of Ruin",
+      "gold": 2500,
+      "stats": {
+        "FlatMagicDamageMod": 50,
+        "FlatCritChanceMod": 0.25
+      },
+      "description": "50 Ability Power 15 Ability Haste 25% Critical Strike Chance Wrath and Ruin On spell cast, gain 2.5% critical chance for 6 seconds, stacking up to 20%. Salvage the Wreckage Your spells have a chance equal to your crit chance to grant you or your targeted ally a shield for for 3s.",
+      "from": [],
+      "tags": [
+        "CriticalStrike",
+        "SpellDamage",
+        "CooldownReduction"
+      ]
+    },
+    "3508": {
+      "name": "Essence Reaver",
+      "gold": 2900,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "FlatPhysicalDamageMod": 55
+      },
+      "description": "55 Attack Damage 20 Ability Haste 25% Critical Strike Chance Spellblade After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit .",
+      "from": [
+        "3057",
+        "3133",
+        "1018"
+      ],
+      "tags": [
+        "Damage",
+        "CriticalStrike",
+        "ManaRegen",
+        "CooldownReduction",
+        "OnHit",
+        "AbilityHaste"
+      ]
+    },
+    "4645": {
+      "name": "Shadowflame",
+      "gold": 3200,
+      "stats": {
+        "FlatMagicDamageMod": 110
+      },
+      "description": "110 Ability Power 15 Magic Penetration Cinderbloom Magic and true damage Critically Strikes enemies below 40% Health, dealing 20% increased damage.",
+      "from": [
+        "3145",
+        "1058"
+      ],
+      "tags": [
+        "SpellDamage",
+        "MagicPenetration"
+      ]
+    },
+    "6672": {
+      "name": "Kraken Slayer",
+      "gold": 3000,
+      "stats": {
+        "FlatPhysicalDamageMod": 45,
+        "PercentAttackSpeedMod": 0.4,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "45 Attack Damage 40% Attack Speed 4% Move Speed Bring It Down Every third Attack deals bonus physical damage On-Hit , increased based on their missing Health.",
+      "from": [
+        "6690",
+        "3051",
+        "1043"
+      ],
+      "tags": [
+        "Damage",
+        "AttackSpeed",
+        "OnHit",
+        "NonbootsMovement"
+      ]
+    },
+    "6673": {
+      "name": "Immortal Shieldbow",
+      "gold": 3000,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "FlatPhysicalDamageMod": 55
+      },
+      "description": "55 Attack Damage 25% Critical Strike Chance Lifeline Taking damage that would reduce your Health below 30% grants a Shield for 3 seconds.",
+      "from": [
+        "1037",
+        "6670"
+      ],
+      "tags": [
+        "Damage",
+        "CriticalStrike"
+      ]
+    },
+    "6675": {
+      "name": "Navori Flickerblade",
+      "gold": 2650,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "PercentAttackSpeedMod": 0.4,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "40% Attack Speed 25% Critical Strike Chance 4% Move Speed Transcendence Attacks reduce Basic Ability cooldowns by 15% of their remaining cooldown.",
+      "from": [
+        "1042",
+        "3086",
+        "1042"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "NonbootsMovement"
+      ]
+    },
+    "6676": {
+      "name": "The Collector",
+      "gold": 3000,
+      "stats": {
+        "FlatCritChanceMod": 0.25,
+        "FlatPhysicalDamageMod": 50
+      },
+      "description": "50 Attack Damage 10 Lethality 25% Critical Strike Chance Death Your damage executes champions that are below 5% Health. Taxes Champion kills grant 25 bonus gold .",
+      "from": [
+        "1037",
+        "3134",
+        "1018"
+      ],
+      "tags": [
+        "Damage",
+        "CriticalStrike",
+        "ArmorPenetration"
+      ]
+    },
+    "6696": {
+      "name": "Axiom Arc",
+      "gold": 2750,
+      "stats": {
+        "FlatPhysicalDamageMod": 55
+      },
+      "description": "55 Attack Damage 18 Lethality 20 Ability Haste Flux When a champion that you damaged within 3 seconds dies, refund some of your Ultimate Ability's total cooldown.",
+      "from": [
+        "2020",
+        "3133"
+      ],
+      "tags": [
+        "Damage",
+        "ArmorPenetration",
+        "AbilityHaste"
+      ]
+    },
+    "123430": {
+      "name": "Rite of Ruin",
+      "gold": 3000,
+      "stats": {
+        "FlatMagicDamageMod": 55,
+        "FlatCritChanceMod": 0.25,
+        "PercentMovementSpeedMod": 0.04
+      },
+      "description": "55 Ability Power 10 Ability Haste 25% Critical Strike Chance 4% Move Speed Wrath and Ruin On spell cast, gain 2.5% critical chance for 6 seconds, stacking up to 20%. Salvage the Wreckage Your spells have a chance equal to your crit chance to grant you or your targeted ally a shield for for 3s.",
+      "from": [
+        "1018",
+        "3113",
+        "3108"
+      ],
+      "tags": [
+        "CriticalStrike",
+        "SpellDamage",
+        "CooldownReduction",
+        "NonbootsMovement"
+      ]
+    }
+  }
+}
